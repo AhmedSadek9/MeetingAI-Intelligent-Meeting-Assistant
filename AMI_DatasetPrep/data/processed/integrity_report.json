@@ -1,0 +1,53 @@
+{
+  "dataset": "AMI Meeting Corpus, Edinburgh scenario Mix-Headset",
+  "annotation_version": "manual v1.6.2",
+  "max_clip_seconds": 30.0,
+  "split_sessions": {
+    "train": [
+      "ES2002",
+      "ES2005",
+      "ES2006",
+      "ES2007",
+      "ES2008",
+      "ES2009",
+      "ES2010",
+      "ES2012",
+      "ES2013",
+      "ES2015",
+      "ES2016"
+    ],
+    "validation": [
+      "ES2003",
+      "ES2011"
+    ],
+    "test": [
+      "ES2004",
+      "ES2014"
+    ]
+  },
+  "expected_recordings": 60,
+  "found_recordings": 60,
+  "missing_audio_meetings": [],
+  "unexpected_ami_audio_meetings": [],
+  "clip_counts": {
+    "train": 12964,
+    "validation": 2092,
+    "test": 2826
+  },
+  "checks": {
+    "segments_total": 26124,
+    "words_total": 289164,
+    "overlapping_words_excluded": 64173,
+    "segments_seen": 26124,
+    "train_clips": 12964,
+    "validation_clips": 2092,
+    "test_clips": 2826
+  },
+  "errors": [],
+  "test_isolation": "Test split is emitted for evaluation only; this tool performs no training or tuning.",
+  "notes": [
+    "Audio clips retain the source sample rate and meeting-relative timestamps.",
+    "Only words whose time intervals overlap another speaker are excluded; clips are split across intervening other-speaker words.",
+    "This preparation script does not resample audio; downstream runtime preprocessing should convert to mono/16 kHz."
+  ]
+}

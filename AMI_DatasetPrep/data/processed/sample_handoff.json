@@ -1,0 +1,84 @@
+{
+  "dataset": "AMI Edinburgh scenario Mix-Headset, manual annotations v1.6.2",
+  "recordings_found": 60,
+  "meeting_split_counts": {
+    "train": 44,
+    "validation": 8,
+    "test": 8
+  },
+  "clip_counts": {
+    "train": 12964,
+    "validation": 2092,
+    "test": 2826
+  },
+  "overlap_policy": "Exclude words with another speaker overlapping in timestamp; split clips at interjections.",
+  "note": "Test references are evaluation-only; do not use them for training, tuning, checkpoint selection or decoding.",
+  "samples": [
+    {
+      "clip_id": "ES2002A_A_77p440_80p210",
+      "meeting_id": "ES2002A",
+      "split": "train",
+      "speaker_ref": "A",
+      "start_sec": "77.4400",
+      "end_sec": "80.2100",
+      "duration_sec": "2.7700",
+      "text": "Hi I'm David and I'm supposed to be an industrial",
+      "sample_rate": "16000"
+    },
+    {
+      "clip_id": "ES2002B_A_642p600_643p620",
+      "meeting_id": "ES2002B",
+      "split": "train",
+      "speaker_ref": "A",
+      "start_sec": "642.6000",
+      "end_sec": "643.6200",
+      "duration_sec": "1.0200",
+      "text": "later I guess",
+      "sample_rate": "16000"
+    },
+    {
+      "clip_id": "ES2003A_A_49p380_50p770",
+      "meeting_id": "ES2003A",
+      "split": "validation",
+      "speaker_ref": "A",
+      "start_sec": "49.3800",
+      "end_sec": "50.7700",
+      "duration_sec": "1.3900",
+      "text": "Uh Dave Cochrane",
+      "sample_rate": "16000"
+    },
+    {
+      "clip_id": "ES2003B_A_1183p070_1187p530",
+      "meeting_id": "ES2003B",
+      "split": "validation",
+      "speaker_ref": "A",
+      "start_sec": "1183.0700",
+      "end_sec": "1187.5300",
+      "duration_sec": "4.4600",
+      "text": "Um I think probably for the first couple of hours of using",
+      "sample_rate": "16000"
+    },
+    {
+      "clip_id": "ES2004A_A_0p370_1p760",
+      "meeting_id": "ES2004A",
+      "split": "test",
+      "speaker_ref": "A",
+      "start_sec": "0.3700",
+      "end_sec": "1.7600",
+      "duration_sec": "1.3900",
+      "text": "Hmm hmm hmm",
+      "sample_rate": "16000"
+    },
+    {
+      "clip_id": "ES2004B_A_591p040_593p790",
+      "meeting_id": "ES2004B",
+      "split": "test",
+      "speaker_ref": "A",
+      "start_sec": "591.0400",
+      "end_sec": "593.7900",
+      "duration_sec": "2.7500",
+      "text": "Why's it not working F_ eight right",
+      "sample_rate": "16000"
+    }
+  ]
+}
