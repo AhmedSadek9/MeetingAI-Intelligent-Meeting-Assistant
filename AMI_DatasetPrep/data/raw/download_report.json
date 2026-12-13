@@ -1,0 +1,8 @@
+{
+  "annotations_ready": true,
+  "expected": 60,
+  "present": 60,
+  "missing": [],
+  "failures": [],
+  "audio_dir": "data\\raw\\audio"
+}
