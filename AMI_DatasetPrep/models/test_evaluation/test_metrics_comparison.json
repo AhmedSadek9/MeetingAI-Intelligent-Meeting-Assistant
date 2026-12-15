@@ -1,0 +1,28 @@
+{
+  "test_clips": 2826,
+  "test_meetings": [
+    "ES2004",
+    "ES2014"
+  ],
+  "wer_normalization": "lowercase; remove punctuation except apostrophes; collapse whitespace",
+  "generation_settings": {
+    "max_new_tokens": 225,
+    "num_beams": 1,
+    "do_sample": false
+  },
+  "baseline": {
+    "model": "openai/whisper-small.en",
+    "test_wer": 0.22506869704602703,
+    "inference_seconds": 1320.112210399998,
+    "average_seconds_per_clip": 0.4671310015569703
+  },
+  "fine_tuned": {
+    "base_model": "openai/whisper-small.en",
+    "adapter": "D:\\Semester Seven\\Speech Recognition\\Final Project\\AMI_DatasetPrep\\models\\sadek_whisper_small_en_lora\\best_adapter",
+    "test_wer": 0.10336043050148844,
+    "inference_seconds": 2048.63292210001,
+    "average_seconds_per_clip": 0.7249231854564792
+  },
+  "absolute_wer_change_finetuned_minus_baseline": -0.12170826654453859,
+  "relative_wer_reduction_percent": 54.07605239730383
+}
