@@ -1,0 +1,25 @@
+{
+  "base_model": "openai/whisper-small.en",
+  "training_method": "LoRA",
+  "debug_run": false,
+  "train_examples": 12964,
+  "validation_examples": 2092,
+  "epochs": 1,
+  "train_batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.0001,
+  "best_validation_metrics": {
+    "eval_wer": 0.10748070900461693,
+    "global_step": 1621
+  },
+  "trainer_checkpoint_directory": "d:\\Semester Seven\\Speech Recognition\\Final Project\\AMI_DatasetPrep\\models\\sadek_whisper_small_en_lora\\checkpoints",
+  "best_adapter_directory": "d:\\Semester Seven\\Speech Recognition\\Final Project\\AMI_DatasetPrep\\models\\sadek_whisper_small_en_lora\\best_adapter",
+  "train_metrics": {
+    "train_runtime": 7839.1775,
+    "train_samples_per_second": 1.654,
+    "train_steps_per_second": 0.207,
+    "total_flos": 3.75773752295424e+18,
+    "train_loss": 0.5425732925414745,
+    "epoch": 1.0
+  }
+}
