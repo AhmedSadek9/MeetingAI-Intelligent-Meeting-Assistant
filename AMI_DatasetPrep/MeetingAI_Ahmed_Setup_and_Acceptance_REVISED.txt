@@ -1,7 +1,7 @@
 MEETINGAI — AHMED SADEK HANDOFF
-19 December 2026 | Revised delivery guide | Execute on Ahmed's laptop ONLY
+19 December 2026 | Revised delivery guide | Execute on the designated presentation laptop
 
-Hana has pushed 65 verified files. Main is unchanged. ECAPA ZIP was sent via Telegram. Recipient installation and acceptance are pending. Do not merge main, retrain, upload audio, or overwrite your existing project. This is a private setup guide, not the final README.
+Hana has pushed 65 verified integration files and two documentation files (67 additions in total). Main is unchanged. ECAPA ZIP was sent via Telegram. Recipient installation and acceptance are pending. Do not merge main, retrain, upload audio, or overwrite your existing project. This setup guide is available on the integration branch alongside the cumulative README.
 
 Prerequisites: Git, Windows x64, Python 3.11.3, NVIDIA CUDA-capable GPU and compatible driver, internet for initial downloads, sufficient disk space (allow at least 15 GiB free as a planning estimate). Use a fresh PowerShell terminal.
 Run each block separately in PowerShell. Stop on any error or unexpected result and send the output to Hana. Keep the same terminal unless instructed otherwise.
@@ -9,7 +9,7 @@ Run each block separately in PowerShell. Stop on any error or unexpected result 
 1. CLONE INTO A NEW FOLDER
 cd "$env:USERPROFILE\Desktop"
 if (Test-Path MeetingAI_Final_Integration) { throw 'Destination already exists; stop' }
-git clone --branch hana-basmala-final-integration --single-branch https://github.com/AhmedSadek9/MeetingAI-Intelligent-Meeting-Assistant.git MeetingAI_Final_Integration
+git clone --config core.autocrlf=false --branch hana-basmala-final-integration --single-branch https://github.com/AhmedSadek9/MeetingAI-Intelligent-Meeting-Assistant.git MeetingAI_Final_Integration
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
 cd .\MeetingAI_Final_Integration\AMI_DatasetPrep
 git merge-base --is-ancestor 2e6aabaecfdf49aac13995e06554c7f63847fe82 HEAD
@@ -117,7 +117,7 @@ Clear offline flags in this terminal for the initial download only:
 Remove-Item Env:HF_HUB_OFFLINE,Env:TRANSFORMERS_OFFLINE -ErrorAction SilentlyContinue
 Use the pinned public checkpoint, not a newly trained model. Internet is needed if missing from cache. The command downloads only required model/processor files from the specified revision.
 @'
-from huggingface_hub import snapshot_download
+from huggingface_hub import snapshot_download, HfApi
 from pathlib import Path
 from hashlib import sha256
 from transformers import WhisperProcessor, WhisperForConditionalGeneration
@@ -126,6 +126,18 @@ revision='e8727524f962ee844a7319d92be39ac1bd25655a'
 p=Path(snapshot_download(model, revision=revision, allow_patterns=['*.json','*.txt','model.safetensors']))
 assert sha256((p/'model.safetensors').read_bytes()).hexdigest()=='6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066'
 WhisperProcessor.from_pretrained(str(p),local_files_only=True)
+# Ensure the default cache reference resolves to the verified revision.
+# Never silently accept a different checkpoint.
+from huggingface_hub import try_to_load_from_cache
+cached = try_to_load_from_cache(model, 'model.safetensors', revision='main')
+if not isinstance(cached, str) or Path(cached).parent.name != revision:
+    remote_revision = HfApi().model_info(model, revision='main').sha
+    assert remote_revision == revision, 'Remote main differs from pinned revision; stop and report'
+    default_snapshot = Path(snapshot_download(
+        model, revision='main',
+        allow_patterns=['*.json','*.txt','model.safetensors']
+    ))
+    assert default_snapshot.name == revision
 # Check the default offline model resolves to the pinned weights.
 from huggingface_hub import hf_hub_download
 q=Path(hf_hub_download(model,'model.safetensors',local_files_only=True))
@@ -142,9 +154,11 @@ If the default cache reference is absent or differs, stop and report the pinned 
 For application acceptance, use a non-held-out WAV with clear speech and preferably two speakers. No need to copy the full dataset just to launch the app. Existing processed_final and processed_verified were supplied by Ahmed previously; retain them in their original location. For scientific reproduction, copy (not move) those directories from your existing project to data/processed_final and data/processed_verified in the new clone only if needed, preserving manifests and splits. Report their actual locations and inventory before claiming dataset equivalence. The GitHub data/raw/annotations.zip was verified against all 5158 Hana annotation files. Extract only if needed for scientific reproduction, inspecting archive layout first so data/raw/annotations is not nested twice. Do not upload raw audio or rerun held-out experiments for acceptance.
 
 6. REGRESSION
+$env:MEETINGAI_MODE='mock'
+$env:PYTHONDONTWRITEBYTECODE='1'
 $env:HF_HUB_OFFLINE='1'
 $env:TRANSFORMERS_OFFLINE='1'
-& $py -B -m unittest discover -s tests -v
+& $py -B -m unittest discover -s tests -p "test_*.py" -v
 if ($LASTEXITCODE -ne 0) { throw 'Regression failed' }
 Expected 236 tests, OK. The count is from Hana’s verified environment; report any mismatch rather than ignoring it. Send actual count and output. Do not run check_hana_* evaluation scripts for this acceptance.
 
@@ -186,4 +200,4 @@ Inspect transcript plausibility, speaker labels and timestamp bounds. Speaker co
 Open http://127.0.0.1:8000 in browser. Upload the same audio, run baseline and fine-tuned separately. Verify real mode, actual transcript, speaker labels, timestamps, audio playback and seek, search, waveform/spectrogram/MFCC, TXT/JSON export. Try silence and corrupt audio separately; expect no speech and structured error respectively. Report actual observations/screenshots, not just health. Known Hana limitations: narrow layout, stale success on invalid selection, corrupt playback warning may leave submit enabled, majority speaker attribution may omit a label; real MP3 GUI was not separately demonstrated. Stop server with Ctrl+C after tests.
 
 10. SEND HANA EVIDENCE
-Send commit ID, Python version, installation/pip check output, CUDA check, ECAPA and adapter hashes, baseline cache check, regression count, API outputs for both modes, GUI screenshots and any errors. Do not merge or push model/data/cache/venv files. Final cumulative README is Hana's separate last step after recipient acceptance. These recipient commands are prepared and statically reviewed against the archived API contract and actual Hana response evidence, not executed on Ahmed’s laptop or independently tested against a fresh checkout here. The exact cache reference may require a follow-up. No claim of recipient acceptance until actual results. Stop and report any incompatibility rather than changing the tested versions.
+Send commit ID, Python version, installation/pip check output, CUDA check, ECAPA and adapter hashes, baseline cache check, regression count, API outputs for both modes, GUI screenshots and any errors. Do not merge or push model/data/cache/venv files. The cumulative README is already uploaded. Hana will append actual recipient acceptance evidence after successful testing. These recipient commands are prepared and statically reviewed against the archived API contract and actual Hana response evidence, not executed on Ahmed’s laptop or independently tested against a fresh checkout here. The exact cache reference may require a follow-up. No claim of recipient acceptance until actual results. Stop and report any incompatibility rather than changing the tested versions.

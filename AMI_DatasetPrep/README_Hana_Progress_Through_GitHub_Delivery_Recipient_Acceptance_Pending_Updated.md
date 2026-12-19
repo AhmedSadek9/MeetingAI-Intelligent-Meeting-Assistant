@@ -1,3 +1,155 @@
+# Latest cumulative status - 19 December 2026
+
+## 283. D.7 - Documentation delivery, review and corrections
+
+### D.7.1 - Current project status
+
+- Local implementation, scientific evaluation and integration completed.
+- Final regression on Hana's laptop: 236/236 PASS.
+- Real baseline and fine-tuned API and GUI acceptance completed locally.
+- Recipient clean installation and presentation laptop acceptance remain pending.
+- No retraining or full dataset transfer required for application acceptance.
+
+### D.7.2 - GitHub documentation delivery
+
+Repository:
+https://github.com/AhmedSadek9/MeetingAI-Intelligent-Meeting-Assistant
+
+Branch: hana-basmala-final-integration
+
+Original integration commit:
+2e6aabaecfdf49aac13995e06554c7f63847fe82
+
+Verified documentation commit:
+1ad95a80cfe0a6f1b016f465e5efbd7f3e47d43c
+
+Main commit remained unchanged:
+e9f8cbbb3417362f73acc692398036bdf4cf4d41
+
+- Original integration additions: 65 files.
+- Documentation additions: 2 files.
+- Total additions relative to pinned main: 67 files.
+- Existing main files modified: 0.
+- Documentation commit contained 26205 insertions.
+- Documentation push and remote commit verification: PASS.
+- No merge or force push performed.
+- ECAPA ZIP sent through Telegram; recipient verification pending.
+
+### D.7.3 - Remote documentation integrity
+
+Previous uploaded README:
+- Bytes: 1438166
+- Lines: 26016
+- SHA256: 8a85ad1b47f927573f15a6e6ac57d5ec32834e32ff653778bad12e465d1a96cf
+
+Previous uploaded setup guide:
+- Bytes: 13630
+- Lines: 189
+- SHA256:
+  fa0521a29be706f251680e910cff6c22a9ed741db35b8c8abba9631147901df4
+
+Remote documentation verification: 2/2 PASS.
+README content extraction: PASS.
+README targeted content review: PASS.
+Missing review sections extraction: PASS.
+Setup guide content reviewed in full.
+README inventory, delivery, scientific and regression sections reviewed.
+
+### D.7.4 - Source contract inspection
+
+Python syntax passed for all six inspected files:
+
+- src/asr.py
+- src/diarization.py
+- src/real_engine.py
+- src/backend.py
+- src/web_app.py
+- src/pipeline.py
+
+Confirmed source details:
+
+- Baseline: openai/whisper-small.en.
+- Runtime model loading uses local_files_only=True.
+- Fine-tuned adapter loaded from models/sadek_whisper_small_en_lora/best_adapter.
+- Backend default MEETINGAI_MODE is real.
+- API endpoints: /api/health and /api/transcribe.
+- Supported requested speaker counts: 2, 3 and 4.
+- Pipeline maximum audio duration: 3600 seconds.
+- System Git core.autocrlf configuration: true.
+- No attributes reported by the performed three-path Git attribute check.
+- Source contract extraction: PASS.
+
+No source code was modified during this review.
+
+### D.7.5 - Setup guide corrections
+
+The setup guide was updated to:
+
+1. Support the designated presentation laptop.
+2. Report all 67 additions, including both documentation files.
+3. Clarify that both documentation files are already on GitHub.
+4. Use a full single-branch clone with core.autocrlf=false.
+5. Explicitly select mock mode before regression.
+6. Set PYTHONDONTWRITEBYTECODE=1.
+7. Match the original regression test discovery pattern.
+8. Check the default Whisper cache reference against the pinned revision.
+9. Populate the default reference only when remote main matches the pinned revision.
+10. Stop safely if the remote revision differs.
+11. Clarify that recipient evidence will be appended to the existing cumulative README.
+
+Updated setup guide SHA256:
+fb3b47879908e7fff9355c60416fb471e3451f745def073d3a6b1d947b85350f
+
+Updated setup guide bytes: 14580
+
+Embedded Python syntax: 3/3 PASS.
+Setup guide corrections: PASS.
+
+Git warned that LF could be replaced by CRLF.
+Exact byte preservation must be verified during staging.
+
+No source code, model, dataset or requirements files were modified.
+
+### D.7.6 - Scientific results remain unchanged
+
+- Baseline WER: 29.82229546163096%.
+- Fine-tuned WER: 20.442702534182516%.
+- Absolute WER improvement: 9.379592927448446 percentage points.
+- Relative WER reduction: 31.4516129032258%.
+- VAD validation mean F1: 91.17%.
+- Word-level speaker agreement: 86.92832975622867%.
+- Segment-level speaker agreement: 85.5697083669698%.
+
+Speaker agreement is a custom overlap-excluding metric,
+not standard DER.
+
+Scientific integrity checks and regression tests are separate.
+No new scientific experiments were executed during documentation review.
+
+### D.7.7 - Remaining acceptance and limitations
+
+- Corrected documentation must be staged, committed and pushed.
+- Recipient must verify the ECAPA ZIP and all required model assets.
+- Fresh environment installation and CUDA verification remain pending.
+- Recipient regression and real API/GUI acceptance remain pending.
+- Corrected cache preparation has not been executed on a fresh machine.
+- Static review does not establish successful recipient execution.
+- Not every historical README claim was independently re-audited.
+- Documentation privacy scan was skipped at Hana's explicit request.
+- Preserve all previously documented scientific and GUI limitations.
+- Append actual recipient acceptance evidence to this same README.
+
+This section supersedes outdated operational instructions in earlier
+historical sections, including the previous shallow-clone instruction,
+65-file current delivery count and instructions to delay README upload.
+
+All previous README content follows unchanged, byte-for-byte.
+
+Previous README SHA256:
+8a85ad1b47f927573f15a6e6ac57d5ec32834e32ff653778bad12e465d1a96cf
+
+---
+
 # Cumulative evidence supplement — 19 December 2026
 
 Recipient acceptance remains pending. The entire previous README follows this supplement unchanged.
