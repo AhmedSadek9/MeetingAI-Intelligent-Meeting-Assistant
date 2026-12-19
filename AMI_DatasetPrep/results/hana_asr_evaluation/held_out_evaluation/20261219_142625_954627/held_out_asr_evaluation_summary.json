@@ -1,0 +1,483 @@
+{
+  "status": "EVALUATION_COMPLETE",
+  "split": "test",
+  "recordings_completed": 8,
+  "total_duration_sec": 16605.298875,
+  "total_chunks": 2742,
+  "prediction_runner_sha256": "95bbe3a6b9335812ead1a906fd3362e690062ef9ab76fc518629f34d18d30b9e",
+  "scoring_runner_sha256": "b2a42453bd1c34da271177cc32b40311662a1696680e9fd017396ff5561b4284",
+  "metric": "chronologically_serialized_meeting_wer",
+  "reference_used_during_inference": false,
+  "model_inference_repeated": false,
+  "per_recording": [
+    {
+      "recording": "ES2004a",
+      "duration_sec": 1049.3546875,
+      "chunk_count": 178,
+      "reference_counts": {
+        "A": 303,
+        "truncated_retained": 36,
+        "B": 1067,
+        "C": 440,
+        "D": 804
+      },
+      "reference_skipped": {
+        "punctuation": 521,
+        "vocalsound": 60,
+        "gap": 6,
+        "disfmarker": 57
+      },
+      "reference_sha256": {
+        "ES2004a.A.words.xml": "3b91765c8985e7c2652f1004832c00840e88bad4c3213296192b9fd741d675cc",
+        "ES2004a.B.words.xml": "0e24646b84f2772bb3ca28e666df5f7ba48cde647589f7ae8f85e2724ff5cbc3",
+        "ES2004a.C.words.xml": "07c25c4831fdc91cdff736ebf27c1380d0a7ef98e9835e33b15d44797fed7fd1",
+        "ES2004a.D.words.xml": "e085188b2f4855808911934c309ba965c283e54371044c9086185f27913d44f8"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2004a\\20261219_054205_446739",
+      "prediction_sha256": {
+        "baseline": "67763cff32fcdaca39428614a119fd55ea46674adccb849fe8fcfe5c1e9b1b22",
+        "fine_tuned": "3005541a4421dc1449b271a9d0b8d5382565acf355aaae9035832496902b3012"
+      },
+      "config_sha256": "d37217f8bb54b57be448f9431a1a7e7a6dfcc87e69971e3bc8ec11abc68942cc",
+      "prediction_summary_sha256": "ff2454d6f5cfbdf40c2bf0b23e2a5a27af551e8c6920432718b2607a7f2acad5",
+      "metrics": {
+        "baseline": {
+          "reference_words": 2614,
+          "hypothesis_words": 2134,
+          "hits": 1900,
+          "substitutions": 187,
+          "deletions": 527,
+          "insertions": 47,
+          "total_errors": 761,
+          "wer_percent": 29.11247130833971,
+          "inference_seconds": 159.97163579999778
+        },
+        "fine_tuned": {
+          "reference_words": 2614,
+          "hypothesis_words": 2615,
+          "hits": 2165,
+          "substitutions": 167,
+          "deletions": 282,
+          "insertions": 283,
+          "total_errors": 732,
+          "wer_percent": 28.003060443764348,
+          "inference_seconds": 225.06555669999761
+        }
+      }
+    },
+    {
+      "recording": "ES2004b",
+      "duration_sec": 2345.493375,
+      "chunk_count": 321,
+      "reference_counts": {
+        "A": 1086,
+        "truncated_retained": 84,
+        "B": 2005,
+        "C": 1613,
+        "D": 2059
+      },
+      "reference_skipped": {
+        "punctuation": 918,
+        "gap": 26,
+        "disfmarker": 138,
+        "vocalsound": 51
+      },
+      "reference_sha256": {
+        "ES2004b.A.words.xml": "ad20241dea29b969b793efb75698bb074518e4a4c6328229833ca31e2ed569a1",
+        "ES2004b.B.words.xml": "7ad3102b35c57a9f8a9c8aa0b6ac76b84ab3703a5b54d492b26975d734cab3bb",
+        "ES2004b.C.words.xml": "b8fdfed824a4e09440c86f4b8e32af04b28b79c0ec9160310e985a4d960f91f8",
+        "ES2004b.D.words.xml": "67c2cd59f26df56727d814c3646f693178443e6fc85afee288209a69ea4ad777"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2004b\\20261219_054951_106680",
+      "prediction_sha256": {
+        "baseline": "131c84cceecd9f8685e1c1bffb2f921bd4e956d223f8b4146d2650fbf95bffe6",
+        "fine_tuned": "29adf17527070f1bb088d02cc6bf4e1dc1666d4ef53dfe2eb805d03028e71d41"
+      },
+      "config_sha256": "6e6d152fa8524660d92cb2c7f661552c6a6b36593f52dd512785a1f02213ee12",
+      "prediction_summary_sha256": "80ac31a8751db393779e6a04275621e57e7bbdce68e1d9db9919d69152805f02",
+      "metrics": {
+        "baseline": {
+          "reference_words": 6763,
+          "hypothesis_words": 5856,
+          "hits": 5248,
+          "substitutions": 453,
+          "deletions": 1062,
+          "insertions": 155,
+          "total_errors": 1670,
+          "wer_percent": 24.693183498447436,
+          "inference_seconds": 364.0613289999965
+        },
+        "fine_tuned": {
+          "reference_words": 6763,
+          "hypothesis_words": 6360,
+          "hits": 5791,
+          "substitutions": 411,
+          "deletions": 561,
+          "insertions": 158,
+          "total_errors": 1130,
+          "wer_percent": 16.708561289368625,
+          "inference_seconds": 491.1237469000025
+        }
+      }
+    },
+    {
+      "recording": "ES2004c",
+      "duration_sec": 2334.368,
+      "chunk_count": 450,
+      "reference_counts": {
+        "A": 1261,
+        "truncated_retained": 135,
+        "B": 1744,
+        "C": 2295,
+        "D": 1668
+      },
+      "reference_skipped": {
+        "vocalsound": 54,
+        "punctuation": 882,
+        "gap": 26,
+        "disfmarker": 173
+      },
+      "reference_sha256": {
+        "ES2004c.A.words.xml": "9088056d2c6e05932d9f38749be9d8a3a93668a6a2e7400c137594271e037ecc",
+        "ES2004c.B.words.xml": "6ec6884b65f1979d24cb35ff408d77c939b3e00625b8b37b1e57aca2bffd939a",
+        "ES2004c.C.words.xml": "297f0fd814ded99fcdee863fb5f362ef0431e42579284677c9ebf99833245a23",
+        "ES2004c.D.words.xml": "a397d6caf48ad4dfea6e555b176cd1003776dc573434fc8d71a9112c899c59ce"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2004c\\20261219_060538_028143",
+      "prediction_sha256": {
+        "baseline": "6c87143468c79cb09c6dd4aa5f97b9236fb7d2eb07a6c0c38acbb89270123dd6",
+        "fine_tuned": "80e70da2277a0351f8cf48e3f520fa9c265df3e7674bf573b6537be92ff52d87"
+      },
+      "config_sha256": "3144bbbb463d62caa85d9a13bf2dcc0d20650a8fd7a22b242c71d500d35ba099",
+      "prediction_summary_sha256": "05fdce6cdbc35fdedecf3d91d15c7a848a775b442a623787829410b2f16a0e17",
+      "metrics": {
+        "baseline": {
+          "reference_words": 6968,
+          "hypothesis_words": 5867,
+          "hits": 5381,
+          "substitutions": 423,
+          "deletions": 1164,
+          "insertions": 63,
+          "total_errors": 1650,
+          "wer_percent": 23.6796785304248,
+          "inference_seconds": 722.0921777999974
+        },
+        "fine_tuned": {
+          "reference_words": 6968,
+          "hypothesis_words": 6557,
+          "hits": 5981,
+          "substitutions": 436,
+          "deletions": 551,
+          "insertions": 140,
+          "total_errors": 1127,
+          "wer_percent": 16.17393800229621,
+          "inference_seconds": 1000.3869030000033
+        }
+      }
+    },
+    {
+      "recording": "ES2004d",
+      "duration_sec": 2222.2906875,
+      "chunk_count": 392,
+      "reference_counts": {
+        "A": 634,
+        "truncated_retained": 95,
+        "B": 1666,
+        "C": 1643,
+        "D": 2191
+      },
+      "reference_skipped": {
+        "punctuation": 1203,
+        "disfmarker": 126,
+        "gap": 52,
+        "vocalsound": 117
+      },
+      "reference_sha256": {
+        "ES2004d.A.words.xml": "61aba77f1def73e78e2d780972bcb316124fe448ad656fc567a947c1f118c424",
+        "ES2004d.B.words.xml": "8cc367443319363dcfce6a2a876a4cf8cf4c085b666047a431323aefd23d75fe",
+        "ES2004d.C.words.xml": "83d7fcf4bd7691c13200fd4cf719e1c8529c60f57e527e6d1a731f6de62f9e97",
+        "ES2004d.D.words.xml": "e306e8260778ef67d39d0cd3c4383a230d93067e1cf47aedf02a693663e75bdf"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2004d\\20261219_063543_301971",
+      "prediction_sha256": {
+        "baseline": "caf47c3c28f07d2f45a5ca887484d9af2530eb32385f0e596859803da480384b",
+        "fine_tuned": "f11b01d26f38b8ee6a0165c056f2e330a17d6adffed21cf777b43487a2520fc9"
+      },
+      "config_sha256": "28b21e93b8aa386e882ab7c08d2e51902bf9a0b33f568455f9703279dc1828f9",
+      "prediction_summary_sha256": "c42694d10fd07d83425b4deac0f8f38ce661cbab9310ad859c0cb366924b32b8",
+      "metrics": {
+        "baseline": {
+          "reference_words": 6134,
+          "hypothesis_words": 4896,
+          "hits": 4304,
+          "substitutions": 518,
+          "deletions": 1312,
+          "insertions": 74,
+          "total_errors": 1904,
+          "wer_percent": 31.040104336485165,
+          "inference_seconds": 220.15597819998766
+        },
+        "fine_tuned": {
+          "reference_words": 6134,
+          "hypothesis_words": 5533,
+          "hits": 4890,
+          "substitutions": 503,
+          "deletions": 741,
+          "insertions": 140,
+          "total_errors": 1384,
+          "wer_percent": 22.562764916856864,
+          "inference_seconds": 304.65168940000694
+        }
+      }
+    },
+    {
+      "recording": "ES2014a",
+      "duration_sec": 1149.013375,
+      "chunk_count": 224,
+      "reference_counts": {
+        "A": 1265,
+        "truncated_retained": 17,
+        "B": 276,
+        "C": 249,
+        "D": 426
+      },
+      "reference_skipped": {
+        "punctuation": 306,
+        "vocalsound": 113,
+        "disfmarker": 29,
+        "gap": 27
+      },
+      "reference_sha256": {
+        "ES2014a.A.words.xml": "199eb11bd3e4f9d8f1244ca459c85a3fcbae98a7abb2fef67adc5ab1d3754941",
+        "ES2014a.B.words.xml": "039979f31348e81075e09e1eea45f12132323e08d35755a41d3aabc3c9be42d0",
+        "ES2014a.C.words.xml": "ec001435b4f656eaf5a3f43ad5382669e8e1ca9da5ba255012db84f94ee26954",
+        "ES2014a.D.words.xml": "106a3465da7443c108d0b67cf4e1d55e292db5c6cfd4162c0acf2d2916c4bb70"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2014a\\20261219_064535_663064",
+      "prediction_sha256": {
+        "baseline": "4e70272054db3599065325972dde299af8c186d0d01940e49b7d5acedd50ae74",
+        "fine_tuned": "b0a799ec2a0fac120d6e76f9ae563004dc0124bc127a3728ced259accbb452ed"
+      },
+      "config_sha256": "baadc0f64e2d5242afce77c3b1ebeb751469001132f46fe4439553c0e0502eb1",
+      "prediction_summary_sha256": "aaac1128424a6f88e5c071b37bb124cf3ee40a27419a9a5fa4e33aa3d7ddc35f",
+      "metrics": {
+        "baseline": {
+          "reference_words": 2216,
+          "hypothesis_words": 1888,
+          "hits": 1596,
+          "substitutions": 197,
+          "deletions": 423,
+          "insertions": 95,
+          "total_errors": 715,
+          "wer_percent": 32.265342960288805,
+          "inference_seconds": 73.74339380000129
+        },
+        "fine_tuned": {
+          "reference_words": 2216,
+          "hypothesis_words": 2234,
+          "hits": 1920,
+          "substitutions": 186,
+          "deletions": 110,
+          "insertions": 128,
+          "total_errors": 424,
+          "wer_percent": 19.133574007220215,
+          "inference_seconds": 104.12363830000686
+        }
+      }
+    },
+    {
+      "recording": "ES2014b",
+      "duration_sec": 2319.893375,
+      "chunk_count": 403,
+      "reference_counts": {
+        "A": 2089,
+        "truncated_retained": 74,
+        "B": 1834,
+        "C": 1008,
+        "D": 1150
+      },
+      "reference_skipped": {
+        "punctuation": 854,
+        "disfmarker": 87,
+        "gap": 47,
+        "vocalsound": 83
+      },
+      "reference_sha256": {
+        "ES2014b.A.words.xml": "81ef09db61c4cc340f801b6bf5cbca1d5634cd610fdbb6447d013354f33c91f8",
+        "ES2014b.B.words.xml": "7088a8674c3ad916a0e37013ae590b61890e183c387d4dfe063670bcecf1be66",
+        "ES2014b.C.words.xml": "2d30dfc683dd586b494e19c5e89e9656ff0352d193d49c6f2bcb90d7886901a8",
+        "ES2014b.D.words.xml": "b4c051a43a63cf45c8847bdd43623ce73108713707feff433f86b11e5a670c23"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2014b\\20261219_064925_568712",
+      "prediction_sha256": {
+        "baseline": "f1e970ec93aae306e7c4a304b498b23f1bcf91de3bc1518fd711496440d42b86",
+        "fine_tuned": "b2ca21e61b1ab2916a4d4b22f22296a20ab945cbdf797c2463479f84b015d37f"
+      },
+      "config_sha256": "be0355c72d924dd40dd3ad269a99504e1d1a698ffbb9efa0a66723953d4fab46",
+      "prediction_summary_sha256": "9d1a0a0abde552d3f90696a8154aa8c325d72966cb76871cbbc488f1526fa220",
+      "metrics": {
+        "baseline": {
+          "reference_words": 6081,
+          "hypothesis_words": 5150,
+          "hits": 4397,
+          "substitutions": 561,
+          "deletions": 1123,
+          "insertions": 192,
+          "total_errors": 1876,
+          "wer_percent": 30.850189113632627,
+          "inference_seconds": 186.7294471999885
+        },
+        "fine_tuned": {
+          "reference_words": 6081,
+          "hypothesis_words": 5807,
+          "hits": 5115,
+          "substitutions": 463,
+          "deletions": 503,
+          "insertions": 229,
+          "total_errors": 1195,
+          "wer_percent": 19.651373129419504,
+          "inference_seconds": 244.80188410002847
+        }
+      }
+    },
+    {
+      "recording": "ES2014c",
+      "duration_sec": 2273.525375,
+      "chunk_count": 374,
+      "reference_counts": {
+        "A": 1977,
+        "truncated_retained": 83,
+        "B": 1991,
+        "C": 1589,
+        "D": 884
+      },
+      "reference_skipped": {
+        "punctuation": 888,
+        "disfmarker": 110,
+        "vocalsound": 86,
+        "gap": 42,
+        "empty_word": 1
+      },
+      "reference_sha256": {
+        "ES2014c.A.words.xml": "b7996286188570aec8d3ff632c777a0cccc8994529d0a24bf02277e217a70f59",
+        "ES2014c.B.words.xml": "9bafef2af85d5881b6a8627c09955a6b1e664ec1d6bc04c98eef290dcfa5ea44",
+        "ES2014c.C.words.xml": "ace5527a388f4bbcdb2d726e55de9f95351fc9183b05b5381a1bed249e3add9a",
+        "ES2014c.D.words.xml": "bf83baf4b40b2379ea9684959dca96a6e4265ca0ccf01d61a2eec1836e289d34"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2014c\\20261219_065731_012464",
+      "prediction_sha256": {
+        "baseline": "152f4f0e9ebaf226f5b39070dbe00cadd4fc055ceee81f29ad405b7cc03619ab",
+        "fine_tuned": "184298c31a238614b4e2ef157e825039b9a006a06cff00389fe215487028afa5"
+      },
+      "config_sha256": "67a14d8224b9ccc2833d0087c8d654cb030eed7b57a575c386ae82265e706257",
+      "prediction_summary_sha256": "6f1687858eb699afc0ee2ac1e8c1c51a6483b106c58fcc491ceb64e61850efc1",
+      "metrics": {
+        "baseline": {
+          "reference_words": 6441,
+          "hypothesis_words": 5147,
+          "hits": 4456,
+          "substitutions": 560,
+          "deletions": 1425,
+          "insertions": 131,
+          "total_errors": 2116,
+          "wer_percent": 32.852041608445894,
+          "inference_seconds": 287.0809788000097
+        },
+        "fine_tuned": {
+          "reference_words": 6441,
+          "hypothesis_words": 6064,
+          "hits": 5227,
+          "substitutions": 600,
+          "deletions": 614,
+          "insertions": 237,
+          "total_errors": 1451,
+          "wer_percent": 22.527557832634685,
+          "inference_seconds": 432.1472562000072
+        }
+      }
+    },
+    {
+      "recording": "ES2014d",
+      "duration_sec": 2911.36,
+      "chunk_count": 400,
+      "reference_counts": {
+        "A": 2987,
+        "truncated_retained": 117,
+        "B": 1602,
+        "C": 922,
+        "D": 2178
+      },
+      "reference_skipped": {
+        "disfmarker": 275,
+        "punctuation": 1369,
+        "gap": 63,
+        "vocalsound": 227
+      },
+      "reference_sha256": {
+        "ES2014d.A.words.xml": "7e3bac43ca553d0c24e2f859958bde8a168a67d01f92d1c16832a35d3474312b",
+        "ES2014d.B.words.xml": "945cd7cf55f4cb56ce1f59a70834f02f0c7bac1339a36ecbac65c733075c3931",
+        "ES2014d.C.words.xml": "3f4c0c97d2211081e0d8f96875eded4cb4f7f90b109ff19585f2c896b427d4bb",
+        "ES2014d.D.words.xml": "2efc047e286fd36b7df1a537155295078447f750b20d64429ecfe39a3a582f25"
+      },
+      "prediction_folder": "results\\hana_asr_evaluation\\held_out_predictions\\ES2014d\\20261219_071050_382261",
+      "prediction_sha256": {
+        "baseline": "6703becab5e9a358f19f634d8fd943a0149ee6a924d50b56b8d78e14be2bd48c",
+        "fine_tuned": "cb9906de18632c003d7f76d0f1acb5e4d5c549b01a84a587b5dee6699e47e473"
+      },
+      "config_sha256": "1a661f15d3c15558c9f3b987f4937f4b36f90b33cd76df3d30da2a73794635cd",
+      "prediction_summary_sha256": "200ad820e84f217b6e4785a7390e46d4807b4cb38b33f8628d6205a236976799",
+      "metrics": {
+        "baseline": {
+          "reference_words": 7689,
+          "hypothesis_words": 5947,
+          "hits": 5099,
+          "substitutions": 738,
+          "deletions": 1852,
+          "insertions": 110,
+          "total_errors": 2700,
+          "wer_percent": 35.115099492781894,
+          "inference_seconds": 201.61656880000191
+        },
+        "fine_tuned": {
+          "reference_words": 7689,
+          "hypothesis_words": 7246,
+          "hits": 6232,
+          "substitutions": 734,
+          "deletions": 723,
+          "insertions": 280,
+          "total_errors": 1737,
+          "wer_percent": 22.59071400702302,
+          "inference_seconds": 286.6852384999929
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "baseline": {
+      "reference_words": 44906,
+      "hypothesis_words": 36885,
+      "hits": 32381,
+      "substitutions": 3637,
+      "deletions": 8888,
+      "insertions": 867,
+      "total_errors": 13392,
+      "inference_seconds": 2215.4515093999808,
+      "wer_percent": 29.82229546163096,
+      "asr_rtf": 0.13341834591941246
+    },
+    "fine_tuned": {
+      "reference_words": 44906,
+      "hypothesis_words": 42416,
+      "hits": 37321,
+      "substitutions": 3500,
+      "deletions": 4085,
+      "insertions": 1595,
+      "total_errors": 9180,
+      "inference_seconds": 3088.9859131000458,
+      "wer_percent": 20.442702534182516,
+      "asr_rtf": 0.18602410810868622
+    }
+  },
+  "absolute_wer_reduction_pp": 9.379592927448446,
+  "relative_wer_reduction_percent": 31.4516129032258
+}

@@ -1,0 +1,180 @@
+{
+  "status": "FROZEN_BEFORE_HELD_OUT_INFERENCE",
+  "scope": "speaker_diarization_only",
+  "validation_recordings": [
+    "ES2003a",
+    "ES2003b",
+    "ES2003c",
+    "ES2003d",
+    "ES2011a",
+    "ES2011b",
+    "ES2011c",
+    "ES2011d"
+  ],
+  "held_out_recordings": [
+    "ES2004a",
+    "ES2004b",
+    "ES2004c",
+    "ES2004d",
+    "ES2014a",
+    "ES2014b",
+    "ES2014c",
+    "ES2014d"
+  ],
+  "held_out_audio_inventory": {
+    "ES2004a": {
+      "path": "data/raw/audio/ES2004a.Mix-Headset.wav",
+      "size_bytes": 33579394,
+      "sha256": "3e2560b19bee6952c7c7ce041b0f1ea8a7ea9468044c4eea79d2a2c67e24ab0f"
+    },
+    "ES2004b": {
+      "path": "data/raw/audio/ES2004b.Mix-Headset.wav",
+      "size_bytes": 75055832,
+      "sha256": "ad0cf07c42b1694ccf7bea8f1a37348d9cfab194787abc7d050b29ba56e365c8"
+    },
+    "ES2004c": {
+      "path": "data/raw/audio/ES2004c.Mix-Headset.wav",
+      "size_bytes": 74699820,
+      "sha256": "47dc9bd2e3b1d174842091ae9e1fe765218f0c87658b17d6469c404e03ec2ac5"
+    },
+    "ES2004d": {
+      "path": "data/raw/audio/ES2004d.Mix-Headset.wav",
+      "size_bytes": 71113346,
+      "sha256": "3cfce3297ebb7faeb53c02727eea5e9f2c76e9ed4b62db3b03d73e66836e91f3"
+    },
+    "ES2014a": {
+      "path": "data/raw/audio/ES2014a.Mix-Headset.wav",
+      "size_bytes": 36768472,
+      "sha256": "9d29e308566b8c7be4c328f4a2998e371e5f506384f111042ec91b465f7f792c"
+    },
+    "ES2014b": {
+      "path": "data/raw/audio/ES2014b.Mix-Headset.wav",
+      "size_bytes": 74236632,
+      "sha256": "472969899eb229d56e4c68576dd641afecae1a2300591d3be1c8561f6a41d79d"
+    },
+    "ES2014c": {
+      "path": "data/raw/audio/ES2014c.Mix-Headset.wav",
+      "size_bytes": 72752856,
+      "sha256": "36a475ae5febcbbfa28bdf847afe2c1c49bf22e910145fde5709ea16fd9b0720"
+    },
+    "ES2014d": {
+      "path": "data/raw/audio/ES2014d.Mix-Headset.wav",
+      "size_bytes": 93163564,
+      "sha256": "5293a8197d393e61b06d4c5ea1bf3b340a8a77178ba6facacd6be32bd6978005"
+    }
+  },
+  "validation_summary": {
+    "path": "results/hana_speaker_evaluation/final_vad_validation/consolidated_20261219_043617_060850/consolidated_validation.json",
+    "sha256": "fdac8c9940758d1b3ab0991488883822b9a2eed9cb135856403e6be58dff1bc8",
+    "pooled_metrics": {
+      "word": {
+        "correct_speaker_sec": 8621.404999999995,
+        "speaker_confusion_sec": 828.875000000001,
+        "missed_speech_sec": 929.6400000000054,
+        "false_alarm_sec": 1174.5094999999992,
+        "excluded_overlap_sec": 962.9100000000021,
+        "reference_speech_sec": 10379.920000000002,
+        "predicted_speech_sec": 10624.789499999995,
+        "reference_silence_sec": 2808.210249999996,
+        "speaker_agreement": 0.830584917802834,
+        "conditional_speaker_accuracy": 0.9122909585747722,
+        "speech_recall": 0.9104386160972334,
+        "speech_precision": 0.889455739334883,
+        "missed_speech_rate": 0.08956138390276662,
+        "speaker_confusion_rate": 0.07985369829439927,
+        "false_alarm_rate": 0.41824129799398063
+      },
+      "segment": {
+        "correct_speaker_sec": 8288.718999999996,
+        "speaker_confusion_sec": 794.1170000000006,
+        "missed_speech_sec": 1078.700000000004,
+        "false_alarm_sec": 863.0184999999992,
+        "excluded_overlap_sec": 1672.877000000002,
+        "reference_speech_sec": 10161.536,
+        "predicted_speech_sec": 9945.854499999994,
+        "reference_silence_sec": 2316.6272499999977,
+        "speaker_agreement": 0.8156954814705174,
+        "conditional_speaker_accuracy": 0.9125694882083084,
+        "speech_recall": 0.8938447888193277,
+        "speech_precision": 0.913228320402234,
+        "missed_speech_rate": 0.10615521118067228,
+        "speaker_confusion_rate": 0.07814930734881032,
+        "false_alarm_rate": 0.3725323096324625
+      }
+    }
+  },
+  "preprocessing": {
+    "entrypoint": "src.vad_runtime.prepare_runtime_audio",
+    "sample_rate": 16000,
+    "channels": 1,
+    "peak_target": 0.95,
+    "silence_floor": 0.0001,
+    "maximum_gain": 20.0
+  },
+  "vad": {
+    "frame_ms": 30.0,
+    "hop_ms": 10.0,
+    "energy_threshold": 0.001,
+    "min_speech_sec": 0.3,
+    "merge_gap_sec": 0.4,
+    "max_chunk_sec": 30.0
+  },
+  "diarization": {
+    "n_speakers": 4,
+    "embedding_model": "ECAPA-TDNN",
+    "window_seconds": 1.5,
+    "hop_seconds": 0.75,
+    "l2_normalized_embeddings": true,
+    "clustering": "KMeans",
+    "random_state": 0,
+    "n_init": 10
+  },
+  "source_sha256": {
+    "src/audio_preprocessing.py": "dca52f5dd071ec9841546ad11e42be318520ee012f3291befd3b9d2b9b63ceef",
+    "src/vad.py": "c3cef623166903ed5594a8d9398fd75fa0f906adec208567170b0b3f17b0c96c",
+    "src/vad_runtime.py": "7ad5b70e412dbb204b5a2f009a18951cceee9a010580e7a31c1d82077bc2479a",
+    "src/diarization.py": "1d90eadad9379c03001acdeef41f9a0f4f8cd3e495fd409f9ae770ab8ec3e02e",
+    "src/speaker_evaluation.py": "0be4c6961ad4eb8b0a06c6ad216a39e6f8a557f467b5360a5c1a138915766135",
+    "check_hana_final_vad_validation.py": "236464361092c0e8bffd614861e7f949971f367a9656d092d7e594b35ec666d7"
+  },
+  "ecapa_sha256": {
+    "models\\ecapa\\classifier.ckpt": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535",
+    "models\\ecapa\\embedding_model.ckpt": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+    "models\\ecapa\\hyperparams.yaml": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41",
+    "models\\ecapa\\label_encoder.ckpt": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9",
+    "models\\ecapa\\mean_var_norm_emb.ckpt": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33"
+  },
+  "environment": {
+    "python": "3.11.3 (tags/v3.11.3:f3909b8, Apr  4 2023, 23:49:59) [MSC v.1934 64 bit (AMD64)]",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "soundfile": "0.14.0",
+      "torch": "2.5.1+cu121",
+      "speechbrain": "1.0.3",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "evaluation": {
+    "protocol": "custom_single_speaker_agreement",
+    "reference_scopes": [
+      "word",
+      "segment"
+    ],
+    "overlap_policy": "exclude_simultaneous_reference_speakers",
+    "mapping": "per-recording optimal one-to-one mapping",
+    "aggregation": "sum durations before computing ratios",
+    "reference_usage": "scoring only after predictions saved",
+    "evaluation_bounds": "full recording timeline",
+    "collar_seconds": 0,
+    "annotation_policy": "Preserve existing reviewed exception only; stop on new invalid annotations and document review",
+    "standard_DER_claim": false
+  },
+  "guardrails": {
+    "test_parameter_tuning": false,
+    "retraining": false,
+    "reference_defined_audio_chunks": false,
+    "unreported_failed_recording_exclusion": false,
+    "overwrite_existing_results": false
+  }
+}

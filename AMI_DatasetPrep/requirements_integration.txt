@@ -1,0 +1,29 @@
+# MeetingAI - Verified Integration Environment
+# Windows x64 / Python 3.11.3
+# Install PyTorch and TorchAudio separately:
+# python -m pip install torch==2.5.1+cu121 torchaudio==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+# Generated from the tested integration environment.
+# Clean-machine installation verification is pending.
+
+accelerate==1.14.0
+fastapi==0.162.5
+httpx==0.29.0
+huggingface-hub==0.36.2
+jiwer==4.0.0
+librosa==0.11.0
+matplotlib==3.11.2
+numpy==1.26.4
+pandas==3.0.6
+peft==0.22.0
+pydantic==2.14.4
+python-multipart==0.0.32
+safetensors==0.8.0
+scikit-learn==1.6.1
+scipy==1.17.1
+sentencepiece==0.2.3
+soundfile==0.14.0
+speechbrain==1.0.3
+starlette==1.7.0
+tokenizers==0.22.2
+transformers==4.57.1
+uvicorn==0.54.0

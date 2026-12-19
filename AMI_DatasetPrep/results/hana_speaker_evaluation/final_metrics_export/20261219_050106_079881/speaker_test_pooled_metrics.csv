@@ -1,0 +1,15 @@
+﻿reference_scope,metric,test_percent
+word,speaker_agreement,86.9283
+word,conditional_speaker_accuracy,94.8419
+word,speech_recall,91.6561
+word,speech_precision,88.7922
+word,missed_speech_rate,8.3439
+word,speaker_confusion_rate,4.7278
+word,false_alarm_rate,42.8835
+segment,speaker_agreement,85.5697
+segment,conditional_speaker_accuracy,94.89
+segment,speech_recall,90.1778
+segment,speech_precision,91.1504
+segment,missed_speech_rate,9.8222
+segment,speaker_confusion_rate,4.6081
+segment,false_alarm_rate,38.1063

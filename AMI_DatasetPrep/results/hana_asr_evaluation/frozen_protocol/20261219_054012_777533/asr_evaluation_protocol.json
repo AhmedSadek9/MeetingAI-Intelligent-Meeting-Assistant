@@ -1,0 +1,144 @@
+{
+  "status": "FROZEN",
+  "frozen_at_utc": "2026-12-19T03:40:10.734032+00:00",
+  "evaluation": "annotation_independent_full_meeting_asr",
+  "test_recordings": [
+    "ES2004a",
+    "ES2004b",
+    "ES2004c",
+    "ES2004d",
+    "ES2014a",
+    "ES2014b",
+    "ES2014c",
+    "ES2014d"
+  ],
+  "baseline_model": {
+    "id": "openai/whisper-small.en",
+    "revision": "e8727524f962ee844a7319d92be39ac1bd25655a",
+    "files_sha256": {
+      "added_tokens.json": "560be47bea388757f8d4cc185c5d82067426cbb6361e38016dd90ddc01ab203a",
+      "config.json": "3441094addfb2a31ef62ea117e95bd6e437bbad8e93d3697fe420a4a6d3603a5",
+      "generation_config.json": "aad4e18c0fb1d063c5b38b4080cec3c4c8cdfff95e1de4797013470654a5a72a",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "model.safetensors": "6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066",
+      "normalizer.json": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+      "preprocessor_config.json": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666",
+      "special_tokens_map.json": "014f8f802366ed818919550be0ad9e35907327cb9e142e8aaa102420f460bda8",
+      "tokenizer.json": "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0",
+      "tokenizer_config.json": "14f84bdf4b9ecdbd4738ddc81c17a1baedfc02bb93c6e049c951e15a1b40b70d",
+      "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+    }
+  },
+  "fine_tuned_adapter": {
+    "path": "models/sadek_whisper_small_en_lora/best_adapter",
+    "files_sha256": {
+      "adapter_config.json": "89fb16e3e29ec2663628a311c28cd0bd7f7c1b98b05f8cc8fe5e6324c0c9ea6f",
+      "adapter_model.safetensors": "6a94f5ccddca4fef56a822f4a68ed576291c0d58ca25b9438c0538eb499ea6e6",
+      "added_tokens.json": "417dfa8a5cba6f5c9de04fcc1163ff2e1e3177d99e86dcc1ef938006ac809dc2",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "normalizer.json": "6c40cc36b4bb9c5aa8be0ff9023ea4e78a3ab718b3490a1d9cd3cb7ec56f130f",
+      "preprocessor_config.json": "e4449dfed25a2b4c054b6103753daebad3cfab42c1ac0421b3e5c621a4de22e1",
+      "README.md": "c1e8cdd047697a959d6da71ae514ff9ef62d0a9005b12fab0bb0cd31924eafe8",
+      "special_tokens_map.json": "fa3edc8600f1afc856d30133f3fbfacdbb21bbf60d474778a6c56976d8377239",
+      "tokenizer.json": "287537d5be89a39bd18e7e3875ad9900faa668493fb759392b8f52a492eca5db",
+      "tokenizer_config.json": "67425d1207b17d632b408a3451dac50d24eb719cb0d179cf8b5e6bcf2a71046c",
+      "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+    }
+  },
+  "source_sha256": {
+    "src/asr.py": "d9576dd236fd8470cf8c6288e01d3b4a05d8e8b3652edbda5d3de6539cb62c6c",
+    "src/vad.py": "c3cef623166903ed5594a8d9398fd75fa0f906adec208567170b0b3f17b0c96c",
+    "src/vad_runtime.py": "7ad5b70e412dbb204b5a2f009a18951cceee9a010580e7a31c1d82077bc2479a",
+    "src/audio_preprocessing.py": "dca52f5dd071ec9841546ad11e42be318520ee012f3291befd3b9d2b9b63ceef",
+    "check_hana_asr_meeting_validation.py": "0ba997890205b82be81741bf0bc045eed0ff41a87bf59531ea8bbd526897c087",
+    "check_hana_asr_meeting_test.py": "95bbe3a6b9335812ead1a906fd3362e690062ef9ab76fc518629f34d18d30b9e",
+    "check_hana_asr_meeting_scoring.py": "b2a42453bd1c34da271177cc32b40311662a1696680e9fd017396ff5561b4284"
+  },
+  "environment": {
+    "packages": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.57.1",
+      "peft": "0.22.0",
+      "huggingface-hub": "0.36.2",
+      "jiwer": "4.0.0",
+      "numpy": "1.26.4",
+      "soundfile": "0.14.0",
+      "scipy": "1.17.1",
+      "safetensors": "0.8.0"
+    },
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 2050"
+  },
+  "vad": {
+    "sample_rate": 16000,
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "energy_threshold": 0.001,
+    "minimum_speech_sec": 0.3,
+    "merge_gap_sec": 0.4,
+    "maximum_chunk_sec": 30
+  },
+  "decoding": {
+    "max_new_tokens": 225,
+    "num_beams": 1,
+    "do_sample": false,
+    "retry": false,
+    "no_repeat_ngram_size": 0,
+    "return_timestamps": true,
+    "warmup": true,
+    "alternating_execution_order": true,
+    "boundary_repeat_trimming": false,
+    "production_retry_policy_used": false
+  },
+  "scoring": {
+    "metric": "chronologically_serialized_meeting_wer",
+    "reference_speakers": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "reference_order": [
+      "start_time",
+      "speaker",
+      "original_xml_index"
+    ],
+    "retain_overlapping_words": true,
+    "retain_truncated_words": true,
+    "exclude_punctuation_elements": true,
+    "exclude_non_word_elements": true,
+    "exclude_missing_timestamp_words": true,
+    "normalization_regex": "[^\\w\\s']",
+    "lowercase": true,
+    "collapse_whitespace": true,
+    "pooled_wer": "sum_errors / sum_reference_words",
+    "timing": "synchronized_asr_inference_only"
+  },
+  "validation_pilot": {
+    "recording": "ES2003a",
+    "folder": "results/hana_asr_evaluation/validation_predictions/20261219_051941_002692",
+    "files_sha256": {
+      "baseline_predictions.json": "a4a6ebc926c3bfff3789f9ffd175fb84e83e843a29d1a7c3e34aef02369bca38",
+      "fine_tuned_predictions.json": "10d40b6376bce5443f9ef093d379ec57ea3bd0ce5ae9040db0808b4838efd880",
+      "prediction_summary.json": "2847c68edfd40055c92009c9965377da9f7e59169418fba9e4d3698d99848b25",
+      "run_config.json": "2f2cf37c50b41242f7823d02f895e784d77eba074886f0573ec1caf61b1bc169"
+    },
+    "reference_words": 2038,
+    "baseline_errors": 616,
+    "fine_tuned_errors": 502,
+    "baseline_wer_percent": 30.225711481844947,
+    "fine_tuned_wer_percent": 24.63199214916585
+  },
+  "restrictions": {
+    "reference_annotations_during_inference": false,
+    "test_based_tuning": false,
+    "training_allowed": false
+  },
+  "limitations": [
+    "Validation pilot covers one meeting only.",
+    "Overlapping reference words are serialized.",
+    "Overlap can increase WER.",
+    "This is not the historical clip-level benchmark.",
+    "Baseline fingerprint was captured after validation."
+  ]
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetingAI — Intelligent Meeting Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+            <h1>MeetingAI</h1>
+            <p>Intelligent Meeting Assistant</p>
+        </div>
+    </div>
+    <span id="serverStatus" class="status-pill" role="status">
+        Connecting to server
+    </span>
+</header>
+
+<main class="workspace">
+
+    <div id="modeBanner" class="notice" role="status" hidden></div>
+
+    <div class="layout">
+
+        <aside class="panel controls">
+            <h2>Meeting input</h2>
+
+            <form id="uploadForm">
+
+                <label for="audioFile">Audio recording</label>
+
+                <div class="upload-zone">
+                    <label class="file-button" for="audioFile">
+                        Choose audio file
+                    </label>
+                    <input id="audioFile" type="file"
+                           accept=".wav,.mp3,audio/wav,audio/mpeg"
+                           class="visually-hidden">
+                    <p id="fileName">No file selected</p>
+                    <small>WAV or MP3 · Up to 128 MiB</small>
+                </div>
+
+                <label for="modelSelect">Recognition model</label>
+
+                <select id="modelSelect" required>
+                    <option value="baseline">Original Whisper</option>
+                    <option value="fine_tuned">Fine-tuned Whisper</option>
+                </select>
+
+                <label for="speakerSelect">Number of speakers</label>
+
+                <select id="speakerSelect" required>
+                    <option value="2">2 speakers</option>
+                    <option value="3">3 speakers</option>
+                    <option value="4">4 speakers</option>
+                </select>
+
+                <button id="transcribeButton" type="submit" disabled>
+                    Transcribe recording
+                </button>
+
+            </form>
+
+            <div id="progressStatus" class="progress-status"
+                 role="status" aria-live="polite">
+                Select a recording to begin.
+            </div>
+
+            <div id="errorMessage" class="error-message"
+                 role="alert" hidden></div>
+
+        </aside>
+
+        <section class="results">
+
+            <div class="panel">
+                <h2>Recording playback</h2>
+
+                <audio id="audioPlayer" controls
+                       preload="metadata"></audio>
+
+                <div class="metrics">
+                    <div>
+                        <span>Duration</span>
+                        <strong id="durationValue">—</strong>
+                    </div>
+                    <div>
+                        <span>Speech chunks</span>
+                        <strong id="chunkValue">—</strong>
+                    </div>
+                    <div>
+                        <span>Transcript speakers</span>
+                        <strong id="speakerValue">—</strong>
+                    </div>
+                    <div>
+                        <span>Processing time</span>
+                        <strong id="elapsedValue">—</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Audio visualizations</h2>
+
+                <div class="plot-tabs" role="tablist"
+                     aria-label="Audio visualizations">
+
+                    <button type="button" class="plot-tab active"
+                            data-plot="waveform" role="tab"
+                            aria-selected="true">Waveform</button>
+
+                    <button type="button" class="plot-tab"
+                            data-plot="spectrogram" role="tab"
+                            aria-selected="false">Spectrogram</button>
+
+                    <button type="button" class="plot-tab"
+                            data-plot="mfcc" role="tab"
+                            aria-selected="false">MFCC</button>
+
+                </div>
+
+                <div class="plot-area">
+                    <p id="plotPlaceholder">
+                        Visualizations will appear after processing.
+                    </p>
+
+                    <img id="waveformPlot" alt="Audio waveform" hidden>
+                    <img id="spectrogramPlot"
+                         alt="Audio spectrogram" hidden>
+                    <img id="mfccPlot" alt="MFCC coefficients" hidden>
+                </div>
+
+            </div>
+
+            <div class="panel transcript-panel">
+
+                <div class="section-header">
+                    <h2>Meeting transcript</h2>
+
+                    <div class="export-actions">
+                        <button id="exportTxt" class="secondary"
+                                type="button" disabled>Export TXT</button>
+
+                        <button id="exportJson" class="secondary"
+                                type="button" disabled>Export JSON</button>
+                    </div>
+                </div>
+
+                <input id="searchInput" type="search"
+                       aria-label="Search transcript"
+                       placeholder="Search transcript..."
+                       disabled>
+
+                <p id="searchStatus" class="muted" aria-live="polite"></p>
+
+                <div id="reviewNotice" class="notice" hidden></div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Speaker</th>
+                                <th>Transcript</th>
+                                <th>Language</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transcriptBody"></tbody>
+                    </table>
+                </div>
+
+                <p id="transcriptEmpty" class="empty-state">
+                    Upload and process an audio recording.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>
