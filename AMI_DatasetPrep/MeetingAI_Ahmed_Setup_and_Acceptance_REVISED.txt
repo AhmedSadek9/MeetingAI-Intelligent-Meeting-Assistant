@@ -1,0 +1,189 @@
+MEETINGAI — AHMED SADEK HANDOFF
+19 December 2026 | Revised delivery guide | Execute on Ahmed's laptop ONLY
+
+Hana has pushed 65 verified files. Main is unchanged. ECAPA ZIP was sent via Telegram. Recipient installation and acceptance are pending. Do not merge main, retrain, upload audio, or overwrite your existing project. This is a private setup guide, not the final README.
+
+Prerequisites: Git, Windows x64, Python 3.11.3, NVIDIA CUDA-capable GPU and compatible driver, internet for initial downloads, sufficient disk space (allow at least 15 GiB free as a planning estimate). Use a fresh PowerShell terminal.
+Run each block separately in PowerShell. Stop on any error or unexpected result and send the output to Hana. Keep the same terminal unless instructed otherwise.
+
+1. CLONE INTO A NEW FOLDER
+cd "$env:USERPROFILE\Desktop"
+if (Test-Path MeetingAI_Final_Integration) { throw 'Destination already exists; stop' }
+git clone --branch hana-basmala-final-integration --single-branch https://github.com/AhmedSadek9/MeetingAI-Intelligent-Meeting-Assistant.git MeetingAI_Final_Integration
+if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
+cd .\MeetingAI_Final_Integration\AMI_DatasetPrep
+git merge-base --is-ancestor 2e6aabaecfdf49aac13995e06554c7f63847fe82 HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Verified integration commit missing' }
+
+$changes = @(git diff --name-only 2e6aabaecfdf49aac13995e06554c7f63847fe82 HEAD --)
+if ($LASTEXITCODE -ne 0) { throw 'Git diff failed' }
+
+$allowed = @(
+    'AMI_DatasetPrep/MeetingAI_Ahmed_Setup_and_Acceptance_REVISED.txt',
+    'AMI_DatasetPrep/README_Hana_Progress_Through_GitHub_Delivery_Recipient_Acceptance_Pending_Updated.md'
+)
+
+foreach ($change in $changes) {
+    if ($change -notin $allowed) {
+        throw "Unexpected changed file: $change"
+    }
+}
+
+Write-Host 'Verified integration code unchanged: PASS'
+if ((Get-FileHash requirements_integration_lock.txt -Algorithm SHA256).Hash -ne '187b58c2b23e5261024233d974ece2552040b8ace466cb3f7f4d30c55ec91b3b') { throw 'Lock hash mismatch' }
+
+2. ENVIRONMENT
+py -3.11 -c "import sys,struct; print(sys.version); assert sys.version_info[:3]==(3,11,3) and struct.calcsize('P')==8"
+if ($LASTEXITCODE -ne 0) { throw 'Python version/architecture mismatch' }
+if (Test-Path .venv_integration) { throw 'Environment already exists' }
+py -3.11 -m venv .venv_integration
+if ($LASTEXITCODE -ne 0) { throw 'venv failed' }
+$py = (Resolve-Path .\.venv_integration\Scripts\python.exe).Path
+& $py -m pip install torch==2.5.1+cu121 torchaudio==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+if ($LASTEXITCODE -ne 0) { throw 'Torch install failed' }
+& $py -m pip install -r requirements_integration_lock.txt
+if ($LASTEXITCODE -ne 0) { throw 'Lock install failed' }
+& $py -m pip check
+if ($LASTEXITCODE -ne 0) { throw 'Dependency check failed' }
+& $py -c "import torch,torchaudio; assert torch.__version__=='2.5.1+cu121'; assert torchaudio.__version__=='2.5.1+cu121'; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0)); print(torch.ones(2,device='cuda').cpu())"
+if ($LASTEXITCODE -ne 0) { throw 'CUDA check failed' }
+@'
+from pathlib import Path
+from importlib.metadata import distributions
+from packaging.utils import canonicalize_name
+from packaging.requirements import Requirement
+installed = {}
+for d in distributions():
+    n = canonicalize_name(d.metadata['Name'])
+    assert n not in installed, n
+    installed[n] = d.version
+pins = {}
+for line in Path('requirements_integration_lock.txt').read_text().splitlines():
+    if not line.strip() or line.lstrip().startswith('#'): continue
+    r = Requirement(line)
+    n = canonicalize_name(r.name)
+    assert n not in pins and str(r.specifier) == '==' + installed[n], line
+    pins[n] = installed[n]
+assert len(pins) == 76
+assert installed['torch'] == installed['torchaudio'] == '2.5.1+cu121'
+extra = set(installed) - set(pins) - {'pip','setuptools','wheel','torch','torchaudio'}
+print('Lock pins 76/76 PASS; additional packages:', sorted(extra))
+assert not extra, 'Unexpected packages; report before proceeding'
+'@ | & $py -B -
+if ($LASTEXITCODE -ne 0) { throw 'Exact dependency verification failed' }
+Only requirements_integration_lock.txt is needed, plus the separate Torch command. Do not install other requirements or upgrade pins to bypass errors.
+
+3. ECAPA MODEL
+Save the Telegram file MeetingAI_ECAPA_Model.zip in Downloads. Adjust $zip only if saved elsewhere.
+$zip = "$env:USERPROFILE\Downloads\MeetingAI_ECAPA_Model.zip"
+if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne 'ce21d52f09dda8598eb17a4cb67a84ce4b9c8d28602a08b9c68fa738215c7871') { throw 'ZIP hash mismatch' }
+if (Test-Path .\models\ecapa) { throw 'ECAPA destination exists' }
+Expand-Archive -LiteralPath $zip -DestinationPath . -ErrorAction Stop
+@'
+from pathlib import Path
+from hashlib import sha256
+expected = {
+'classifier.ckpt':'fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535',
+'embedding_model.ckpt':'0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2',
+'hyperparams.yaml':'6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41',
+'label_encoder.ckpt':'e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9',
+'mean_var_norm_emb.ckpt':'cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33'}
+p=Path('models/ecapa')
+assert {x.name for x in p.iterdir()} == set(expected)
+for n,h in expected.items():
+    assert sha256((p/n).read_bytes()).hexdigest()==h,n
+print('ECAPA 5/5 PASS')
+a=Path('models/sadek_whisper_small_en_lora/best_adapter')
+# Compare all 11 adapter files against the already verified pinned Git commit.
+import subprocess
+prefix = 'AMI_DatasetPrep/models/sadek_whisper_small_en_lora/best_adapter/'
+commit = '2e6aabaecfdf49aac13995e06554c7f63847fe82'
+repo = Path('..').resolve()
+paths = subprocess.check_output(['git','-C',str(repo),'ls-tree','-r','--name-only',commit,'--',prefix],text=True).splitlines()
+assert len(paths) == 11
+assert {x.name for x in a.iterdir()} == {Path(x).name for x in paths}
+for name in paths:
+    blob = subprocess.check_output(['git','-C',str(repo),'show',commit+':'+name])
+    assert (a/Path(name).name).read_bytes() == blob, name
+    print(Path(name).name, sha256(blob).hexdigest())
+assert sha256((a/'adapter_model.safetensors').read_bytes()).hexdigest()=='6a94f5ccddca4fef56a822f4a68ed576291c0d58ca25b9438c0538eb499ea6e6'
+assert sha256((a/'adapter_config.json').read_bytes()).hexdigest()=='89fb16e3e29ec2663628a311c28cd0bd7f7c1b98b05f8cc8fe5e6324c0c9ea6f'
+print('Adapter 11/11 PASS')
+'@ | & $py -B -
+if ($LASTEXITCODE -ne 0) { throw 'Model integrity failed' }
+
+4. WHISPER BASELINE CACHE
+Clear offline flags in this terminal for the initial download only:
+Remove-Item Env:HF_HUB_OFFLINE,Env:TRANSFORMERS_OFFLINE -ErrorAction SilentlyContinue
+Use the pinned public checkpoint, not a newly trained model. Internet is needed if missing from cache. The command downloads only required model/processor files from the specified revision.
+@'
+from huggingface_hub import snapshot_download
+from pathlib import Path
+from hashlib import sha256
+from transformers import WhisperProcessor, WhisperForConditionalGeneration
+model='openai/whisper-small.en'
+revision='e8727524f962ee844a7319d92be39ac1bd25655a'
+p=Path(snapshot_download(model, revision=revision, allow_patterns=['*.json','*.txt','model.safetensors']))
+assert sha256((p/'model.safetensors').read_bytes()).hexdigest()=='6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066'
+WhisperProcessor.from_pretrained(str(p),local_files_only=True)
+# Check the default offline model resolves to the pinned weights.
+from huggingface_hub import hf_hub_download
+q=Path(hf_hub_download(model,'model.safetensors',local_files_only=True))
+assert q.parent.name == revision, 'Default cache revision differs; stop and report'
+WhisperProcessor.from_pretrained(model,local_files_only=True)
+assert sha256(q.read_bytes()).hexdigest()=='6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066'
+print('Baseline cache weights PASS')
+'@ | & $py -B -
+if ($LASTEXITCODE -ne 0) { throw 'Baseline cache check failed; report output' }
+
+If the default cache reference is absent or differs, stop and report the pinned snapshot and default resolution; do not edit cache refs, delete caches or download a different revision blindly. Hana must review the actual runtime model resolution before proceeding.
+
+5. DATA
+For application acceptance, use a non-held-out WAV with clear speech and preferably two speakers. No need to copy the full dataset just to launch the app. Existing processed_final and processed_verified were supplied by Ahmed previously; retain them in their original location. For scientific reproduction, copy (not move) those directories from your existing project to data/processed_final and data/processed_verified in the new clone only if needed, preserving manifests and splits. Report their actual locations and inventory before claiming dataset equivalence. The GitHub data/raw/annotations.zip was verified against all 5158 Hana annotation files. Extract only if needed for scientific reproduction, inspecting archive layout first so data/raw/annotations is not nested twice. Do not upload raw audio or rerun held-out experiments for acceptance.
+
+6. REGRESSION
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+& $py -B -m unittest discover -s tests -v
+if ($LASTEXITCODE -ne 0) { throw 'Regression failed' }
+Expected 236 tests, OK. The count is from Hana’s verified environment; report any mismatch rather than ignoring it. Send actual count and output. Do not run check_hana_* evaluation scripts for this acceptance.
+
+7. REAL SERVER (same terminal)
+$env:MEETINGAI_MODE='real'
+& $py -B -m uvicorn src.web_app:app --host 127.0.0.1 --port 8000 --workers 1
+Keep running. In a SECOND PowerShell terminal:
+$health = Invoke-RestMethod http://127.0.0.1:8000/api/health -ErrorAction Stop
+$health
+if (-not $health.ok -or $health.device -ne 'cuda' -or $health.inference_mode -ne 'real' -or -not $health.real_engine_configured -or $health.busy) { throw 'Health mismatch' }
+Expected ok=True, device=cuda, inference_mode=real, real_engine_configured=True, busy=False. Health alone does not prove inference.
+
+8. REAL API ACCEPTANCE (second terminal)
+Choose a real non-held-out WAV and enter its full path when prompted. Use the same file for both modes; choose the actual speaker count (2, 3 or 4).
+$wav = Read-Host 'Full path to non-held-out WAV'
+if (-not (Test-Path -LiteralPath $wav -PathType Leaf)) { throw 'Audio missing' }
+$n = Read-Host 'Expected speaker count (2/3/4)'
+if ($n -notin @('2','3','4')) { throw 'Invalid speaker count' }
+foreach ($mode in @('baseline','fine_tuned')) {
+  $r = curl.exe --fail --silent --show-error -F "file=@$wav" -F "model_id=$mode" -F "n_speakers=$n" http://127.0.0.1:8000/api/transcribe
+  if ($LASTEXITCODE -ne 0) { throw "API failed: $mode" }
+  $j = $r | ConvertFrom-Json
+  if ($j.inference_mode -ne 'real' -or $j.model_id -ne $mode -or $j.empty -or @($j.segments).Count -eq 0) { throw "Unexpected response: $mode" }
+    if ($j.requested_speakers -ne [int]$n -or $j.sample_rate -ne 16000 -or $j.duration_sec -le 0 -or $j.chunk_count -le 0) { throw 'Response metadata mismatch' }
+  $last = 0.0
+  foreach ($seg in $j.segments) {
+    if ([string]::IsNullOrWhiteSpace($seg.text) -or [string]::IsNullOrWhiteSpace($seg.speaker_id) -or $seg.model_id -ne $mode -or $seg.start_sec -lt ($last - 0.000001) -or $seg.end_sec -le $seg.start_sec -or $seg.end_sec -gt ($j.duration_sec + 0.000001)) { throw 'Invalid transcript segment' }
+    $last = $seg.end_sec
+  }
+  foreach ($plot in @('waveform','spectrogram','mfcc')) { if (-not $j.plots.$plot) { throw "Missing plot: $plot" } }
+  $after = Invoke-RestMethod http://127.0.0.1:8000/api/health -ErrorAction Stop
+  if (-not $after.ok -or $after.busy) { throw "Backend not ready after $mode" }
+  $j | Select-Object inference_mode,model_id,duration_sec,chunk_count,speaker_count,elapsed_sec
+  $j.segments | Select-Object -First 3 | Format-List
+}
+Inspect transcript plausibility, speaker labels and timestamp bounds. Speaker count may differ from requested count; report, do not fabricate a match. Send outputs privately; avoid sensitive recordings.
+
+9. REAL GUI ACCEPTANCE
+Open http://127.0.0.1:8000 in browser. Upload the same audio, run baseline and fine-tuned separately. Verify real mode, actual transcript, speaker labels, timestamps, audio playback and seek, search, waveform/spectrogram/MFCC, TXT/JSON export. Try silence and corrupt audio separately; expect no speech and structured error respectively. Report actual observations/screenshots, not just health. Known Hana limitations: narrow layout, stale success on invalid selection, corrupt playback warning may leave submit enabled, majority speaker attribution may omit a label; real MP3 GUI was not separately demonstrated. Stop server with Ctrl+C after tests.
+
+10. SEND HANA EVIDENCE
+Send commit ID, Python version, installation/pip check output, CUDA check, ECAPA and adapter hashes, baseline cache check, regression count, API outputs for both modes, GUI screenshots and any errors. Do not merge or push model/data/cache/venv files. Final cumulative README is Hana's separate last step after recipient acceptance. These recipient commands are prepared and statically reviewed against the archived API contract and actual Hana response evidence, not executed on Ahmed’s laptop or independently tested against a fresh checkout here. The exact cache reference may require a follow-up. No claim of recipient acceptance until actual results. Stop and report any incompatibility rather than changing the tested versions.
