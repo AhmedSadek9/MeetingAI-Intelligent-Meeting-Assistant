@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MeetingAI</title>
+<meta name="claude:search" content="MeetingAI is a meeting transcription app. Upload a recording, pick the number of speakers, and get a searchable transcript with speaker labels, timestamps and an automatically detected language per segment.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16202a;--mut:#667380;--line:#e2dfd6;--acc:#0b6e6e;--s1:#0b6e6e;--s2:#c2410c;--s3:#6d28d9;--s4:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1519;--card:#172027;--ink:#e8edf0;--mut:#8b99a5;--line:#26323b;--acc:#35b5b0;--s1:#35b5b0;--s2:#fb923c;--s3:#a78bfa;--s4:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 30px Fraunces,Georgia,serif;margin:8px 0 2px}.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-bottom:6px}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 150px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mut);cursor:pointer}
+canvas{width:100%;height:70px;display:block;margin:10px 0}audio{width:100%}
+.seg{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.seg:first-child{border-top:0}.t{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px;padding-top:2px;cursor:pointer}
+.who{font-weight:600}.chip{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.txt{grid-column:2}mark{background:#fde68a;color:#000;border-radius:3px}
+.msg{padding:12px;border-radius:10px;background:var(--bg);color:var(--mut)}.err{color:#dc2626}
+.bar{display:flex;gap:8px;margin-bottom:8px}.bar input{flex:1}
+.rec{color:#dc2626;border-color:#dc2626}
+</style></head><body><main>
+<h1>MeetingAI</h1><p class="sub">Record or upload a meeting. Languages and speakers are detected automatically.</p>
+<section class="card">
+ <label>Server address</label>
+ <div class="bar"><input type="text" id="srv" placeholder="http://192.168.1.10:8000"><button class="btn ghost" id="chk">Test</button></div>
+ <div class="drop" id="drop">Upload a WAV or MP3 recording</div>
+ <input type="file" id="file" accept="audio/*" hidden>
+ <canvas id="wave" hidden></canvas><audio id="aud" controls hidden></audio>
+ <div class="row" style="margin-top:12px">
+  <div><label for="speakerCount">Number of speakers</label><select id="speakerCount"><option value="auto">Auto-detect</option><option value="1">1 speakers</option><option value="2">2 speakers</option><option value="3">3 speakers</option><option value="4">4 speakers</option><option value="5">5 speakers</option><option value="6">6 speakers</option><option value="7">7 speakers</option><option value="8">8 speakers</option></select></div>
+  <button class="btn ghost" id="rec">Record</button>
+  <button class="btn" id="go" disabled>Transcribe</button>
+ </div>
+</section>
+<section class="card" id="res" hidden>
+ <div class="bar"><input type="search" id="q" placeholder="Search the transcript">
+ <button class="btn ghost" id="txt">TXT</button><button class="btn ghost" id="json">JSON</button></div>
+ <div class="sub" id="info" style="margin:0 0 10px"></div><div id="list"></div>
+</section>
+<div class="msg" id="msg" hidden></div>
+</main><script>
+const $=s=>document.querySelector(s);let file=null,segs=[];
+const BAKED='__SERVER_URL__';$('#srv').value=localStorage.getItem('srv')||(BAKED.startsWith('http')?BAKED:'')||(location.protocol.startsWith('http')&&location.hostname!=='localhost'?location.origin:'');
+const base=()=>{const v=$('#srv').value.trim().replace(/\/$/,'');try{localStorage.setItem('srv',v)}catch(e){}return v};
+const say=(t,e)=>{const m=$('#msg');m.hidden=!t;m.textContent=t||'';m.className='msg'+(e?' err':'')};
+const fmt=s=>{s=Number(s)||0;const cs=Math.floor((s%1)*100);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+String(cs).padStart(2,'0')};
+const col=n=>`var(--s${(parseInt(n.split(' ')[1])-1)%4+1})`;
+$('#chk').onclick=async()=>{try{const r=await fetch(base()+'/api/health');const j=await r.json();say('Connected. Running on '+j.device.toUpperCase()+'.')}catch(e){say('Cannot reach the server. Check the address and that your phone is on the same Wi-Fi.',1)}};
+$('#drop').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{file=e.target.files[0];if(!file)return;$('#drop').textContent=file.name;$('#go').disabled=false;
+ const a=$('#aud');a.src=URL.createObjectURL(file);a.hidden=false;
+ try{const ctx=new AudioContext(),buf=await ctx.decodeAudioData(await file.arrayBuffer()),d=buf.getChannelData(0),c=$('#wave');c.hidden=false;
+  c.width=c.clientWidth*2;c.height=140;const g=c.getContext('2d'),st=Math.floor(d.length/c.width);g.fillStyle=getComputedStyle(document.body).getPropertyValue('--acc');
+  for(let x=0;x<c.width;x++){let m=0;for(let i=0;i<st;i+=Math.max(1,st>>4))m=Math.max(m,Math.abs(d[x*st+i]||0));g.fillRect(x,70-m*68,1,m*136+1)}}catch(e){$('#wave').hidden=true}};
+$('#go').onclick=async()=>{if(!base())return say('Enter the server address first.',1);
+ const fd=new FormData();fd.append('file',file);fd.append('n_speakers',$('#speakerCount').value);
+ $('#go').disabled=true;$('#go').textContent='Transcribing…';say('Working. A long meeting can take a few minutes.');
+ try{const r=await fetch(base()+'/api/transcribe',{method:'POST',body:fd}),j=await r.json();if(!r.ok)throw new Error(j.detail);
+  segs=j.segments;say(j.empty?'No speech found in this file. Try a recording with clearer speech.':'');render()}
+ catch(e){say(e.message||'Request failed.',1)}finally{$('#go').disabled=false;$('#go').textContent='Transcribe'}};
+function render(){const q=$('#q').value.trim().toLowerCase();$('#res').hidden=!segs.length;const n=new Set(segs.map(s=>s.speaker)).size;$('#info').textContent=n+(n===1?' speaker':' speakers')+' detected';
+ $('#list').innerHTML=segs.filter(s=>!q||s.text.toLowerCase().includes(q)).map(s=>{
+  const t=q?s.text.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>'):s.text;
+  return `<div class="seg"><span class="t" data-t="${s.start}">${fmt(s.start)}–${fmt(s.end)}</span><div><span class="who" style="color:${col(s.speaker)}">${s.speaker}</span><span class="chip">${s.language}</span><span class="chip">${s.confidence ?? ''}</span></div><div class="txt">${t}</div></div>`}).join('')}
+$('#q').oninput=render;$('#list').onclick=e=>{const t=e.target.closest('.t');if(t){$('#aud').currentTime=+t.dataset.t;$('#aud').play()}};
+const dl=(n,c,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:m}));a.download=n;a.click()};
+$('#txt').onclick=()=>dl('transcript.txt',segs.map(s=>`[${fmt(s.start)}-${fmt(s.end)}] ${s.speaker} (${s.language}): ${s.text}`).join('\n'),'text/plain');
+$('#json').onclick=()=>dl('transcript.json',JSON.stringify(segs,null,2),'application/json');
+let mr,chunks=[],tick,t0;
+$('#rec').onclick=async()=>{
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!navigator.mediaDevices)return say('Recording needs a secure page. Use the app or open the HTTPS link.',1);
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+  mr=new MediaRecorder(st,mt?{mimeType:mt}:{});chunks=[];
+  mr.ondataavailable=e=>chunks.push(e.data);
+  mr.onstop=()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());$('#rec').textContent='Record';$('#rec').classList.remove('rec');
+   const type=mr.mimeType||'audio/webm',ext=type.includes('mp4')?'m4a':'webm',dt=new DataTransfer();
+   dt.items.add(new File([new Blob(chunks,{type})],'recording.'+ext,{type}));$('#file').files=dt.files;$('#file').dispatchEvent(new Event('change'))};
+  mr.start();t0=Date.now();$('#rec').classList.add('rec');say('');
+  tick=setInterval(()=>{$('#rec').textContent='Stop  '+fmt((Date.now()-t0)/1000)},500);
+ }catch(e){say('Microphone access was denied. Allow it in your phone settings and try again.',1)}};
+</script></body></html>
